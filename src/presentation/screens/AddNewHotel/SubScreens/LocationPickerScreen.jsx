@@ -1,20 +1,18 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
+import { useFocusEffect } from "@react-navigation/native";
+import { useCallback, useRef, useState } from "react";
 import {
-  View,
-  StyleSheet,
   Alert,
   PermissionsAndroid,
   Platform,
-  Image,
+  StyleSheet,
+  View
 } from "react-native";
-import { Button, Text } from "react-native-paper";
-import MapView from "react-native-maps";
 import Geolocation from "react-native-geolocation-service";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
 import "react-native-get-random-values";
-import { v4 as uuidv4 } from "uuid";
-import { useFocusEffect } from "@react-navigation/native";
+import { GooglePlacesAutocomplete } from "react-native-google-places-autocomplete";
+import MapView from "react-native-maps";
+import { Button, Text } from "react-native-paper";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 const LocationPickerScreen = ({ navigation, route }) => {
   const [location, setLocation] = useState(null); // Initial location for the map center
@@ -23,7 +21,7 @@ const LocationPickerScreen = ({ navigation, route }) => {
   const mapRef = useRef(null);
   const [mapRegion, setMapRegion] = useState(null);
 
-  const GOOGLE_API_KEY = "AIzaSyCyH4jwt_xVIU7dOzylxlLR8wksZe_Cy9Y";
+  const GOOGLE_API_KEY = "API Key here";
 
   // Request location permissions
   const requestLocationPermission = async () => {
@@ -59,7 +57,7 @@ const LocationPickerScreen = ({ navigation, route }) => {
       mapRef.current.animateToRegion(initialRegion, 1000);
       setMapRegion(initialRegion);
     }
-    
+
     Geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
@@ -79,7 +77,7 @@ const LocationPickerScreen = ({ navigation, route }) => {
         console.error("Location fetch failed:", error);
         Alert.alert("Error", "Unable to fetch location. Try again later.");
       },
-      
+
     );
   };
 
